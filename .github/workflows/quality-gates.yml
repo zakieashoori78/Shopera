@@ -1,0 +1,57 @@
+name: Shopera Quality Gates
+
+on:
+  push:
+    branches: [main, develop, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopera-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Restore, Build, Tests and Architecture Rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Verify Docker availability for SQL Server integration tests
+        run: docker info
+
+      - name: Restore
+        run: dotnet restore Shopera.sln
+
+      - name: Build
+        run: dotnet build Shopera.sln --configuration Release --no-restore
+
+      - name: Run unit, integration and architecture tests
+        run: >
+          dotnet test Shopera.sln
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=shopera-tests.trx"
+          --collect "XPlat Code Coverage"
+
+      - name: Upload test and coverage results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopera-test-results
+          path: |
+            **/TestResults/**/*.trx
+            **/TestResults/**/coverage.cobertura.xml
+          if-no-files-found: warn
+          retention-days: 14

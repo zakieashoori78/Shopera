@@ -1,0 +1,7 @@
+Shopera Phase 9 baseline
+Input: complete Phase 8 Deployment Hardening source tree
+Target framework: net10.0
+Added: JSON console logs, HTTP metrics instruments, ActivitySource, request metrics middleware, correlation integration test, PowerShell release validation script, observability/SLO runbook
+Environment: dotnet and docker executables unavailable; execution gates not run
+Static checks: 10 solution projects, 19 centrally managed package versions, 173 C# files delimiter checked, 38 test declarations; no static audit findings
+Release status: NOT RELEASE-APPROVED

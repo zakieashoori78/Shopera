@@ -1,0 +1,5 @@
+Shopera Phase 8 baseline
+Input: Shopera Phase 7 Test Architecture & Quality Gates source tree
+Target framework: net10.0
+Added: checkout idempotency, SQL Server migration, serializable checkout, Outbox concurrency test, SQL readiness health check, production proxy/host/CORS validation, Dockerfile, Compose topology, container CI, deployment runbook
+Execution policy: no restore, build, tests, application run, Docker build/startup, SQL connection, migration or deployment in this phase

@@ -1,0 +1,10 @@
+Shopera Phase 2 baseline
+Original user archive: Shopera.zip
+Original SHA-256: fa14b548cedc2fb4ea677c3ce65d4e872618f6ea985ad2b36b178de80f6762bf
+Original Git branch: develop
+Original HEAD: 8f414057afa6db9de8252641a4003f2dfe2c6647
+Phase 1 base artifact: Shopera_Phase1_NET10.zip
+Framework: net10.0
+Phase 2: Domain model / DDD / Identity isolation
+Build and run: intentionally deferred until all phases complete, per user instruction
+Automated tests: not added, per user instruction

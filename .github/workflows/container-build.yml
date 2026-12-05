@@ -1,0 +1,46 @@
+name: Shopera Container Build
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "Shopera.Api/**"
+      - "Shopera.Application/**"
+      - "Shopera.Domain/**"
+      - "Shopera.Infrastructure/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/container-build.yml"
+  push:
+    branches: [main, develop, development]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "Shopera.Api/**"
+      - "Shopera.Application/**"
+      - "Shopera.Domain/**"
+      - "Shopera.Infrastructure/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - ".github/workflows/container-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build API image (no registry push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: shopera-api:ci

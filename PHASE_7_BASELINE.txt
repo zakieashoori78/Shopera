@@ -1,0 +1,7 @@
+Shopera Phase 7 baseline
+Input: Shopera Phase 6 API Reliability & Cross-Cutting Concerns source
+Target framework: net10.0
+Test architecture: Domain unit, Application unit, Infrastructure SQL Server integration, API integration, Architecture tests
+Database test strategy: Testcontainers SQL Server with isolated databases and existing EF migrations
+CI: GitHub Actions restore/build/test/coverage workflow authored, not executed
+Execution policy: no restore, build, test, application run, Docker startup, SQL connection or migration execution in this phase

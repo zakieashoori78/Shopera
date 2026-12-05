@@ -1,0 +1,7 @@
+Shopera Phase 6 baseline
+Input: Shopera Phase 5 source archive (transactional Outbox + .NET 10)
+Scope: API reliability, validation, Problem Details, correlation/logging, product pagination, authorization, rate limiting and transport security
+Target framework: net10.0
+Build/Run/tests: intentionally deferred until all planned phases are complete
+Database: not connected; no SQL executed
+Migration files: unchanged in this phase

@@ -1,0 +1,8 @@
+Shopera Phase 4 baseline
+Input: Shopera_Phase3_CleanArchitecture.zip / extracted Phase 3 working source
+Target framework: net10.0
+Persistence phase: EF Core mapping separation, historical migration audit, review-only SQL scripts
+Historical migration source: preserved; no existing migration rewritten or removed
+Database: not connected; applied migration state unknown
+SQL: not executed
+Build/Run/tests: intentionally deferred until all phases complete per user instruction

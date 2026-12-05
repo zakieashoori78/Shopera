@@ -1,0 +1,10 @@
+Shopera Phase 3 baseline
+Source artifact: Shopera_Phase2_DDD.zip
+Phase 2 SHA-256: c0b2b2562d445828921e9f7e72c2d595b10976e46be36ac3bcce090a45523435
+Original user archive: Shopera.zip
+Original archive SHA-256: fa14b548cedc2fb4ea677c3ce65d4e872618f6ea985ad2b36b178de80f6762bf
+Original Git branch recorded in Phase 2: develop
+Original Git HEAD recorded in Phase 2: 8f414057afa6db9de8252641a4003f2dfe2c6647
+Framework: net10.0
+Phase 3: feature-oriented Application, aggregate-root repositories, Unit of Work, cancellation propagation, API Problem Details
+Build/run/test: intentionally deferred until all phases complete, per user instruction

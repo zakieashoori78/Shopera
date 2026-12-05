@@ -1,0 +1,65 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: ${MSSQL_PID:?Set MSSQL_PID to a licensed SQL Server edition}
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?Set SQL_SA_PASSWORD in the deployment environment}
+    volumes:
+      - shopera_sql_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - shopera-private
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shopera-api:${SHOPERA_IMAGE_TAG:-local}
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=Shopera;User Id=sa;Password=${SQL_SA_PASSWORD:?Set SQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      Jwt__Issuer: ${JWT_ISSUER:?Set JWT_ISSUER}
+      Jwt__Audience: ${JWT_AUDIENCE:?Set JWT_AUDIENCE}
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY to at least 32 UTF-8 bytes}
+      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:?Set CORS_ALLOWED_ORIGIN to the HTTPS frontend origin}
+      AllowedHosts: ${ALLOWED_HOSTS:?Set ALLOWED_HOSTS to explicit host names}
+      Outbox__BatchSize: ${OUTBOX_BATCH_SIZE:-25}
+      Outbox__PollingIntervalSeconds: ${OUTBOX_POLLING_INTERVAL_SECONDS:-5}
+      Outbox__MaxRetryCount: ${OUTBOX_MAX_RETRY_COUNT:-10}
+      Outbox__LeaseDurationSeconds: ${OUTBOX_LEASE_DURATION_SECONDS:-60}
+      Outbox__BaseRetryDelaySeconds: ${OUTBOX_BASE_RETRY_DELAY_SECONDS:-5}
+      Outbox__MaxRetryDelaySeconds: ${OUTBOX_MAX_RETRY_DELAY_SECONDS:-3600}
+      ForwardedHeaders__KnownProxies__0: ${REVERSE_PROXY_IP:?Set REVERSE_PROXY_IP to the actual reverse-proxy source IP}
+    ports:
+      - "127.0.0.1:${SHOPERA_API_PORT:-8080}:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/app/.aspnet/DataProtection-Keys:rw,noexec,nosuid,size=1m,uid=1654,gid=1654,mode=0700
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    networks:
+      - shopera-private
+
+volumes:
+  shopera_sql_data:
+
+networks:
+  shopera-private:
+    driver: bridge
